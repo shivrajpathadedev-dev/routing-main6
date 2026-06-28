@@ -1,0 +1,19 @@
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <mat-card>
+                <img [src]="productObj.productimg" [alt]="productObj.pname" width="120" height="120">
+                <mat-card-content>
+                    <p>The product is {{productObj.pname}} And its status is <strong>{{productObj.pstatus}}</strong>
+                    </p>
+                </mat-card-content>
+                <mat-card-actions class="d-flex justify-content-between">
+                    <button routerLinkActive="active" [routerLink]="['/products',productObj.pid,'edit']"
+                        mat-raised-button color="primary">Edit</button>
+                    <button routerLinkActive="active" (click)="onRemove()" mat-raised-button
+                        color="warn">Remove</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+</div>
