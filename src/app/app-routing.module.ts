@@ -4,19 +4,32 @@ import { HomeComponent } from './component/home/home.component';
 import { ProductDashboardComponent } from './component/product-dashboard/product-dashboard.component';
 import { ProductFormComponent } from './component/product-dashboard/product-form/product-form.component';
 import { ProductComponent } from './component/product-dashboard/product/product.component';
-import { UsersComponent } from './component/users/users.component';
-import { FairsComponent } from './component/fairs/fairs.component';
+import { FairsDashboardComponent } from './component/fairs-dashboard/fairs-dashboard.component';
+import { FairsDetailsComponent } from './component/fairs-dashboard/fairs-details/fairs-details.component';
+import { PageNotFoundComponent } from './component/page-not-found/page-not-found.component';
+import { AuthComponent } from './component/auth/auth.component';
+import { AuthGuard } from './services/auth.guard';
+import { userRoleGuard } from './services/userRole.guard';
+import { CanDeactivateGuard } from './services/can-deactivate.guard';
+import { UsersDashboardComponent } from './component/users-dashboard/users-dashboard.component';
+import { UserFormComponent } from './component/users-dashboard/user-form/user-form.component';
+import { UserComponent } from './component/users-dashboard/user/user.component';
 
 const routes: Routes = [
   {
-    path:'home',
-    component:HomeComponent 
+    path:'',
+    component:AuthComponent
   },
   {
-    path:'',
-    pathMatch:'full',
-    redirectTo:'home'
+    path:'home',
+    component:HomeComponent ,
+    canActivate:[AuthGuard,userRoleGuard],
+    title: 'Home',
+     data: {
+      userRole: ['buyer', 'Admin', 'superAdmin']
+    }
   },
+ 
   {
     path:'products',
     component:ProductDashboardComponent,
@@ -31,17 +44,55 @@ const routes: Routes = [
   },
   {
     path:':id/edit',
-    component:ProductFormComponent
+    component:ProductFormComponent,
+    canDeactivate:[CanDeactivateGuard]
   }
     ]
   },
-  {
-    path:'users',
-    component:UsersComponent
+   {
+    path: 'users',
+    component: UsersDashboardComponent,
+    canActivate:[AuthGuard,userRoleGuard],
+     data: {
+      userRole: ['Admin', 'superAdmin']
+    },
+    title: 'Users',
+    children: [
+      {
+        path: 'addusers',
+        component: UserFormComponent,
+      },
+      {
+        path: ':uid',
+        component: UserComponent
+      },
+      {
+        path: ':uid/edit',
+        component: UserFormComponent,
+    canDeactivate:[CanDeactivateGuard]
+      }
+    ]
+  },
+ {
+  path: 'fairs',
+  component: FairsDashboardComponent,
+  children: [
+    {
+      path: ':id',
+      component: FairsDetailsComponent
+    }
+  ]
+},
+ {
+    path: 'path-not-found',
+    component: PageNotFoundComponent,
+    data: {
+      msg: `page not found using static data !!!`
+    }
   },
   {
-    path:'fairs',
-    component:FairsComponent
+    path: '**',
+    redirectTo: 'path-not-found'
   }
 ];
 

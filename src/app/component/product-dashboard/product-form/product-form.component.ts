@@ -103,4 +103,11 @@ isInEditMode:boolean=false
         }
       });
   }
+
+  canDeactivate(){
+    if(this.productForm.dirty&&this.isInEditMode){
+      return confirm(`Are you sure do you want to discard the changes!!`)
+    }
+    return true
+  }
 }
