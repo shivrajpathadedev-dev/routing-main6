@@ -1,70 +1,35 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-dark">
-
-  <a
-    class="navbar-brand"
-    routerLink="/"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }">
+<nav class="navbar navbar-expand-lg navbar-light">
+  <a class="navbar-brand" routerLink="" routerLinkActive="active">
     Navbar
   </a>
 
-  <button
-    class="navbar-toggler"
-    type="button"
-    data-toggle="collapse"
-    data-target="#navbarNav"
-    aria-controls="navbarNav"
-    aria-expanded="false"
-    aria-label="Toggle navigation">
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
     <span class="navbar-toggler-icon"></span>
   </button>
 
   <div class="collapse navbar-collapse" id="navbarNav">
 
-    <ul class="navbar-nav">
-
+    <!-- Left Menu -->
+    <ul class="navbar-nav mr-auto">
       <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/home"
-          routerLinkActive="active">
-          Home
-        </a>
+        <a class="nav-link" routerLink="home" routerLinkActive="active">Home</a>
       </li>
 
       <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/users"
-          routerLinkActive="active">
-          Users
-        </a>
+        <a class="nav-link" routerLink="users" routerLinkActive="active">Users</a>
       </li>
 
       <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/products"
-          routerLinkActive="active">
-          Products
-        </a>
+        <a class="nav-link" routerLink="products" routerLinkActive="active">Products</a>
       </li>
 
       <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/fairs"
-          routerLinkActive="active">
-          Fairs
-        </a>
+        <a class="nav-link" routerLink="fairs" routerLinkActive="active">Fairs</a>
       </li>
-
     </ul>
 
-    <button
-      mat-raised-button
-      color="warn"
-      (click)="onlogOut()">
+    <!-- Right Button -->
+    <button mat-raised-button color="warn" (click)="onlogOut()">
       Log Out
     </button>
 
