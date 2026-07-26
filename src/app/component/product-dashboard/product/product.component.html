@@ -9,7 +9,7 @@
         </p>
       </mat-card-content>
       <mat-card-actions class="d-flex justify-content-between">
-        <button [routerLink]="['/product',productObj.pid,'edit']" mat-raised-button color="primary">
+        <button [routerLink]="['/products',productObj.pid,'edit']" mat-raised-button color="primary">
           Edit
         </button>
         <button routerLinkActive="active" (click)="onRemove()" mat-raised-button color="warn">

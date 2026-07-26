@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { Illoginuser, Isignupuser } from '../models/auth';
+import { SpinnerService } from './spinner.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,10 +11,12 @@ import { Illoginuser, Isignupuser } from '../models/auth';
 export class AuthService {
  AUTH_BASE_URL: string = environment.authBaseUrl
   constructor(
-    private _http: HttpClient
+    private _http: HttpClient,
+    private _spi:SpinnerService
   ) { }
 
   login(userdetails: Illoginuser): Observable<any> {
+    this._spi.emitLoadingflag(true)
     let login_Url = `${this.AUTH_BASE_URL}/api/auth/login`
     return this._http.post(login_Url, userdetails)
   }

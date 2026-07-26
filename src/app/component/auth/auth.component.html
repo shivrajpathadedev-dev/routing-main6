@@ -62,13 +62,22 @@
       autocomplete="email">
   </div>
 
-  <div class="mb-3">
+   <div class="mb-3 password-field">
     <input
-      type="password"
+      [type]="hidePassword ? 'password' : 'text'"
       class="form-control"
       placeholder="Password"
       formControlName="password"
       autocomplete="current-password">
+    <button
+    type="button"
+    class="eye-btn"
+    (click)="togglePassword()">
+
+    <mat-icon>
+      {{ hidePassword ? 'visibility_off' : 'visibility' }}
+    </mat-icon>
+  </button>
   </div>
 
   <button mat-raised-button color="primary" class="w-100" type="submit">

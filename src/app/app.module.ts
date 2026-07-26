@@ -12,6 +12,7 @@ import { ProductFormComponent } from './component/product-dashboard/product-form
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatCardModule} from '@angular/material/card';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
@@ -60,7 +61,8 @@ import { UserFormComponent } from './component/users-dashboard/user-form/user-fo
     ReactiveFormsModule,
     CommonModule,
     HttpClientModule,
-    MatChipsModule
+    MatChipsModule,
+    MatProgressSpinnerModule
   ],
   providers: [],
   bootstrap: [AppComponent]

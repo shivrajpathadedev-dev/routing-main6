@@ -3,6 +3,7 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
 import { SnackbarService } from 'src/app/services/snackbar.service';
+import { SpinnerService } from 'src/app/services/spinner.service';
 
 @Component({
   selector: 'app-auth',
@@ -12,17 +13,23 @@ import { SnackbarService } from 'src/app/services/snackbar.service';
 export class AuthComponent implements OnInit {
  allreadyhasaccount: boolean = false
   loginforms!: FormGroup
+ hidePassword: boolean = true;
   signforms!: FormGroup
   constructor(
     private _authservice: AuthService,
     private _snackbar: SnackbarService,
-    private _router: Router
+    private _router: Router,
+    private _spi:SpinnerService
   ) { }
 
   ngOnInit(): void {
     this.createloginform()
     this.createsignform()
   }
+
+   togglePassword() {
+  this.hidePassword = !this.hidePassword;
+}
 
   createloginform() {
     this.loginforms = new FormGroup({
@@ -52,10 +59,12 @@ export class AuthComponent implements OnInit {
             this._authservice.saveToken(data.token);
             this._authservice.saveUserrole(data.userRole);
             this._router.navigate(['home'])
+            this._spi.emitLoadingflag(false)
           },
           error: err => {
             console.log(err);
             this._snackbar.openErrorsnackbar(err.error.message);
+            this._spi.emitLoadingflag(false)
           }
         })
     }
